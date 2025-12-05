@@ -1,0 +1,23 @@
+I launched an EC2 instance (Amazon Linux 2 / Ubuntu) inside my VPC and assigned it to a public subnet with an attached Internet Gateway. I enabled SSH and HTTP access using a Security Group.
+
+After the instance came online, I connected through SSH and installed Nginx as the web server:
+
+sudo apt update
+sudo apt install nginx -y
+
+
+I placed my index.html and resume.pdf inside /var/www/html/ so the site could serve the content publicly.
+
+To secure the instance (hardening):
+
+I disabled password SSH login and allowed only key-pair authentication.
+
+I enabled UFW/iptables to allow only ports 22 (SSH) and 80 (HTTP).
+
+I removed default Nginx files and set correct file permissions for /var/www/html/.
+
+I created a non-root user with sudo privileges to avoid using root for deployments.
+
+I kept the system updated with sudo apt upgrade.
+
+This setup hosted my static resume website using Nginx and made it publicly accessible via the EC2 public IP.

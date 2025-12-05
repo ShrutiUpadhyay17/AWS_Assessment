@@ -1,0 +1,7 @@
+I designed a custom VPC to host a scalable and secure AWS network. I started by selecting a large CIDR block 10.0.0.0/16, which provides 65,536 IP addresses—enough space for future expansion. Inside the VPC, I created 4 subnets, divided into two public and two private subnets across two Availability Zones to ensure high availability.
+
+The public subnets are configured to host resources that require internet access (e.g., ALB, Bastion Host). They are associated with a Route Table that routes traffic to an Internet Gateway (IGW).
+
+The private subnets are used for backend servers and databases. These subnets do not have direct internet exposure. Instead, outbound internet access is provided through a NAT Gateway placed in one of the public subnets.
+
+This architecture follows AWS best practices for fault tolerance, security, and scalability.
